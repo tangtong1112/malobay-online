@@ -1,24 +1,16 @@
-# 김지훈: 말로 베이 — 온라인 멀티플레이 시험판
+# MaloBay Online
 
-## 포함 기능
-- 공개 웹 주소에서 PC·모바일 브라우저 접속
-- 방 생성 / 6자리 방 코드 참가
-- 방당 최대 8명 제한
-- 실시간 플레이어 위치·방향 동기화 및 원격 캐릭터 표시
-- 방 채팅, 접속 인원 표시, 나가기
-- Render 무료 Web Service 배포 설정(`render.yaml`)
+Node.js + Express + Socket.IO multiplayer server for the MaloBay HTML game.
 
-## 배포 (무료 플랜)
-1. 이 폴더의 파일을 GitHub 새 저장소에 업로드합니다.
-2. Render에서 **New → Blueprint**를 선택하고 GitHub 저장소를 연결합니다.
-3. `render.yaml` 설정을 확인하고 무료 서비스로 생성합니다.
-4. 배포가 끝나면 Render가 제공하는 `https://...onrender.com` 주소를 열어 게임을 실행합니다. 친구도 같은 주소로 접속한 뒤 같은 방 코드를 입력하면 됩니다.
+## Run
 
-## 무료 플랜 주의
-Render 무료 웹 서비스는 15분 동안 요청/수신 WebSocket 메시지가 없으면 잠들며, 다시 접속할 때 약 1분 정도 깨어나는 시간이 걸릴 수 있습니다. 무료 인스턴스는 테스트·취미 프로젝트용이며 상용 서비스용으로 권장되지 않습니다.
+```bash
+npm install
+npm start
+```
 
-## 현재 멀티플레이 범위
-이 버전은 **각 플레이어의 위치·방향·탑승 여부(표시용)와 채팅**을 동기화하는 네트워크 기반입니다. 차량 물리, 무기 피해/PvP 판정, 경찰 AI, 미션 진행, 돈·아이템 저장은 아직 모든 플레이어 사이에서 공유되지 않습니다. 기존 싱글플레이 게임 로직은 각 브라우저에서 별도로 실행됩니다.
+The game is served from `public/index.html`. Multiplayer rooms support up to 8 players per room. Players in the same room synchronize position, heading, speed, and vehicle flag; chat is room-scoped.
 
-## 로컬 실행
-Node.js 18 이상에서 `npm install` 후 `npm start`, 브라우저에서 `http://localhost:10000`을 엽니다.
+## Deploy
+
+Deploy as a Render Blueprint using `render.yaml` at the repository root.
